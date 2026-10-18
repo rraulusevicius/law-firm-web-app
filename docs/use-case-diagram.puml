@@ -1,0 +1,63 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Neprisiregistravęs\nvartotojas" as Guest
+actor "Prisiregistravęs\nvartotojas" as Client
+actor "Advokatas" as Lawyer
+actor "Administratorius" as Admin
+
+Client -up-|> Guest
+Lawyer -up-|> Client
+
+rectangle "Advokatų Kontorų Tinklas" {
+  
+  ' Guest use cases
+  (Registruotis) as UC1
+  (Prisijungti) as UC2
+  (Peržiūrėti DUK) as UC4
+  
+  ' Client use cases
+  (Peržiūrėti kontoras) as UC3
+  (Atsijungti) as UC5
+  (Registruotis konsultacijai) as UC6
+  (Peržiūrėti mano registracijas) as UC7
+  (Atšaukti registraciją) as UC8
+  (Redaguoti profilį) as UC9
+  
+  ' Lawyer use cases
+  (Valdyti darbotvarkę) as UC10
+  (Nustatyti paslaugas) as UC11
+  (Peržiūrėti klientų registracijas) as UC12
+  (Patvirtinti/Atmesti registraciją) as UC13
+  (Peržiūrėti statistiką) as UC14
+  
+  ' Admin use cases
+  (Valdyti vartotojus) as UC15
+  (Valdyti kontoras) as UC16
+  (Valdyti paslaugas) as UC17
+  (Valdyti DUK) as UC18
+  
+  Guest --> UC1
+  Guest --> UC2
+  Guest --> UC4
+  
+  Client --> UC3
+  Client --> UC5
+  Client --> UC6
+  Client --> UC7
+  Client --> UC8
+  Client --> UC9
+  
+  Lawyer --> UC10
+  Lawyer --> UC11
+  Lawyer --> UC12
+  Lawyer --> UC13
+  Lawyer --> UC14
+  
+  Admin --> UC15
+  Admin --> UC16
+  Admin --> UC17
+  Admin --> UC18
+}
+@enduml

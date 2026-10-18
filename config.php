@@ -1,8 +1,8 @@
 <?php
-// Database configuration for Docker
-define('DB_SERVER', 'mysql');
-define('DB_USERNAME', 'stud');
-define('DB_PASSWORD', 'stud');
+// Database configuration — values come from the environment (see .env.example / docker-compose.yml)
+define('DB_SERVER', getenv('DB_SERVER') ?: 'mysql');
+define('DB_USERNAME', getenv('DB_USERNAME') ?: '');
+define('DB_PASSWORD', getenv('DB_PASSWORD') ?: '');
 define('DB_NAME', 'advokatu_tinklas');
 define('DB_CHARSET', 'utf8mb4');
 

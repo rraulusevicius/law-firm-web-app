@@ -27,6 +27,11 @@ RUN echo "display_errors = On" > /usr/local/etc/php/conf.d/custom.ini \
 # Set Apache to use UTF-8
 RUN echo "AddDefaultCharset UTF-8" >> /etc/apache2/apache2.conf
 
+# The project folder is mounted as the web root, so block dotfiles (.env, .git)
+# and the SQL seed scripts from being served
+RUN printf '<FilesMatch "^\\.">\n    Require all denied\n</FilesMatch>\n<DirectoryMatch "/(\\.git|SQL)">\n    Require all denied\n</DirectoryMatch>\n' \
+    > /etc/apache2/conf-enabled/deny-private.conf
+
 # Set working directory
 WORKDIR /var/www/html
 

@@ -1,0 +1,95 @@
+Table vartotojas {
+  id int [pk, increment]
+  vardas varchar(50)
+  pavarde varchar(50)
+  el_pastas varchar(100) [unique]
+  slaptazodis varchar(255)
+  telefonas varchar(20)
+  role varchar(50)
+  registracijos_data timestamp
+}
+
+Table advokatas {
+  id int [pk, increment]
+  vartotojo_id int
+  kontoros_id int
+  specialybe varchar(100)
+  darbo_stazas int
+  klientu_skaicius int [default: 0]
+}
+
+Table adv_kontora {
+  id int [pk, increment]
+  pavadinimas varchar(200)
+  adresas varchar(200)
+  miestas varchar(100)
+  tel_numeris varchar(20)
+  el_pastas varchar(100)
+  aprasymas text
+  darbo_laikas varchar(100)
+}
+
+Table paslaugu_grupe {
+  id int [pk, increment]
+  pavadinimas varchar(100)
+  aprasymas text
+}
+
+Table advokato_paslauga {
+  id int [pk, increment]
+  advokato_id int
+  paslaugu_grupes_id int
+}
+
+Table darbotvarka {
+  id int [pk, increment]
+  advokato_id int
+  data date
+  laikas_nuo time
+  laikas_iki time
+  uzimta tinyint(1) [default: 0]
+}
+
+Table registracija {
+  id int [pk, increment]
+  kliento_id int
+  advokato_id int
+  darbotvarkos_id int
+  paslaugu_grupes_id int
+  statusas varchar(50)
+  pastabos text
+  registracijos_data timestamp
+}
+
+Table duk {
+  id int [pk, increment]
+  klausimas text
+  atsakymas text
+  sukurimo_data timestamp
+  atnaujinimo_data timestamp
+}
+
+// Enum "tables" - standalone, no connections
+Table "<<enumeration>> Role" {
+  klientas varchar
+  advokatas varchar
+  administratorius varchar
+}
+
+Table "<<enumeration>> Statusas" {
+  laukiama varchar
+  patvirtinta varchar
+  atsaukta varchar
+  ivykdyta varchar
+}
+
+// Relationships
+Ref: advokatas.vartotojo_id - vartotojas.id
+Ref: advokatas.kontoros_id > adv_kontora.id
+Ref: advokato_paslauga.advokato_id > advokatas.id
+Ref: advokato_paslauga.paslaugu_grupes_id > paslaugu_grupe.id
+Ref: darbotvarka.advokato_id > advokatas.id
+Ref: registracija.kliento_id > vartotojas.id
+Ref: registracija.advokato_id > advokatas.id
+Ref: registracija.darbotvarkos_id - darbotvarka.id
+Ref: registracija.paslaugu_grupes_id > paslaugu_grupe.id

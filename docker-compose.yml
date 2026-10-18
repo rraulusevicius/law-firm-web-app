@@ -1,29 +1,28 @@
-version: '3.8'
-
 services:
-  # MySQL Database with UTF-8 support - EMPTY DATABASE
+  # MySQL with UTF-8 support. On the first start (empty volume) it runs the
+  # SQL/*.sql scripts in alphabetical order to create and seed the database.
   mysql:
     image: mysql:8.0
     container_name: advokatu_mysql
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: advokatu_tinklas
-      MYSQL_USER: stud
-      MYSQL_PASSWORD: stud
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      # REMOVED: database_setup.sql auto-import - you'll add manually
+      - ./SQL:/docker-entrypoint-initdb.d:ro
     networks:
       - advokatu_network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "stud", "-pstud"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u $$MYSQL_USER -p$$MYSQL_PASSWORD"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   # PHP with Apache
   php-apache:
@@ -42,6 +41,9 @@ services:
     environment:
       - LANG=en_US.UTF-8
       - LC_ALL=en_US.UTF-8
+      - DB_SERVER=mysql
+      - DB_USERNAME=${MYSQL_USER}
+      - DB_PASSWORD=${MYSQL_PASSWORD}
 
   # phpMyAdmin
   phpmyadmin:
@@ -54,8 +56,8 @@ services:
       - "8080:80"
     environment:
       PMA_HOST: mysql
-      PMA_USER: stud
-      PMA_PASSWORD: stud
+      PMA_USER: ${MYSQL_USER}
+      PMA_PASSWORD: ${MYSQL_PASSWORD}
       UPLOAD_LIMIT: 50M
     networks:
       - advokatu_network
